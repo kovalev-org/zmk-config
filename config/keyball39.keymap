@@ -198,22 +198,12 @@ ZMK_BASE_LAYER(Base,
 // return single quote that was erased by letter P
 // ZMK_COMBO(sqt,  &kp SQT,     RT3 RT4,         DEF    , COMBO_TERM_FAST, COMBO_IDLE_FAST)
 
-// Num layer with TOTP slots on the right half. base.keymap leaves the right
-// half of Num transparent; re-emit the layer here so the `&totp` bindings stay
-// Keyball39-only. DT property merging replaces `bindings` wholesale, so the
-// left half is copied verbatim from base.keymap — re-sync it if upstream ever
-// changes Num.
-//
-// Slots 1–9 are laid out like a numpad, mirroring the digits on the left half;
-// 10–12 count up the outer column the same way:
-//
-//   U  I  O  P        7  8  9  12
-//   J  K  L  '   →    4  5  6  11
-//   M  ,  .  ?        1  2  3  10
-//
-// Slot 0 has no key. Provision with the CLI: `keyball39-totp write 1 <label>
-// <base32>`. Restore the &none padding first so the Base-only thumb bindings
-// above don't leak onto Num.
+// Fn, Num and Sys are re-emitted below with Keyball39-specific changes, so
+// base.keymap stays upstream's. DT property merging replaces each layer's
+// `bindings` wholesale, which means everything not called out in a layer's
+// comment is a verbatim copy of base.keymap — re-sync it if upstream ever
+// changes these layers. Restore the &none padding first so the Base-only thumb
+// bindings above don't leak onto them.
 #undef ZMK_BASE_LAYER
 #define ZMK_BASE_LAYER(name, LT, RT, LM, RM, LB, RB, LH, RH)                   \
     ZMK_LAYER(                                                                 \
@@ -224,6 +214,39 @@ ZMK_BASE_LAYER(Base,
           &none &none &none &none LH RH &none                                  \
     )
 
+// Fn: the right hand drives niri as an inverted T, matching Nav's arrows.
+// Super+arrows are bound in the niri config: ←/→ focus the column left/right,
+// ↑/↓ focus the workspace above/below. J/K/L keep upstream's homerow-mod holds
+// (Ctrl/Shift/Alt) so Fn still chords with modifiers. Upstream's media keys,
+// including Mute and Play/Pause on the right thumbs, moved to Sys, and its
+// pin-window / pin-app / desktop-manager chords are gone.
+#define NIRI_L &hmr LCTRL LG(LEFT)
+#define NIRI_R &hmr LALT LG(RIGHT)
+#define NIRI_U &kp LG(UP)
+#define NIRI_D &hmr RSHFT LG(DOWN)
+
+ZMK_BASE_LAYER(Fn,
+//╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮ ╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮
+    &kp F12       &kp F7        &kp F8        &kp F9        ___         ,   ___           ___           NIRI_U        ___           ___         ,
+//├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤ ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
+    &hml LGUI F11 &hml LALT F4  &hml LSHFT F5 &hml LCTRL F6 ___         ,   ___           NIRI_L        NIRI_D        NIRI_R        ___         ,
+//├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤ ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
+    &kp F10       &kp F1        &kp F2        &kp F3        ___         ,   ___           ___           ___           ___           ___         ,
+//╰─────────────┼─────────────┴─────────────┼─────────────┼─────────────┤ ├─────────────┼─────────────┼─────────────┴───────────────────────────╯
+                                              ___           ___         ,   ___           ___
+//                                          ╰─────────────┴─────────────╯ ╰─────────────┴─────────────╯
+)
+
+// Num: TOTP slots on the right half, keeping `&totp` out of the shared
+// base.keymap. Slots 1–9 are laid out like a numpad, mirroring the digits on
+// the left half; 10–12 count up the outer column the same way:
+//
+//   U  I  O  P        7  8  9  12
+//   J  K  L  '   →    4  5  6  11
+//   M  ,  .  ?        1  2  3  10
+//
+// Slot 0 has no key. Provision with the CLI: `keyball39-totp write 1 <label>
+// <base32>`.
 ZMK_BASE_LAYER(Num,
 //╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮ ╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮
     ___           &kp N7        &kp N8        &kp N9        ___         ,   ___           &totp 7       &totp 8       &totp 9       &totp 12    ,
@@ -233,5 +256,20 @@ ZMK_BASE_LAYER(Num,
     ___           &kp N1        &kp N2        &kp N3        ___         ,   ___           &totp 1       &totp 2       &totp 3       &totp 10    ,
 //╰─────────────┼─────────────┴─────────────┼─────────────┼─────────────┤ ├─────────────┼─────────────┼─────────────┴───────────────────────────╯
                                               ___           ___         ,   ___           ___
+//                                          ╰─────────────┴─────────────╯ ╰─────────────┴─────────────╯
+)
+
+// Sys: media keys at the positions they had on upstream's Fn — U/O previous/
+// next track, I/K volume up/down, right thumbs Mute and Play/Pause. Sys is held
+// from the left thumb, so the right hand is free for them.
+ZMK_BASE_LAYER(Sys,
+//╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮ ╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮
+                               _BT_SEL_KEYS_                            ,   ___           &kp C_PREV    &kp C_VOL_UP  &kp C_NEXT    ___         ,
+//├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤ ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
+    ___           ___           ___           ___           &bootloader ,   &bootloader   ___           &kp C_VOL_DN  ___           ___         ,
+//├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤ ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
+    ___           ___           ___           ___           &sys_reset  ,   &sys_reset    ___           ___           ___           ___         ,
+//╰─────────────┼─────────────┴─────────────┼─────────────┼─────────────┤ ├─────────────┼─────────────┼─────────────┴───────────────────────────╯
+                                              ___           ___         ,   &kp C_MUTE    &kp C_PP
 //                                          ╰─────────────┴─────────────╯ ╰─────────────┴─────────────╯
 )

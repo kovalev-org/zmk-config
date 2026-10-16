@@ -21,10 +21,10 @@ parse_config:
     "&kp LC(X)": Cut
     "&kp LS(INS)": Paste
 
-    "&kp LG(LC(LEFT))": PDesk
-    "&kp LG(LC(RIGHT))": NDesk
-    "&kp LG(LC(LS(A)))": PinA.
-    "&kp LG(LC(LS(Q)))": PinW.
+    "&kp LG(LEFT)": ← Niri
+    "&kp LG(RIGHT)": → Niri
+    "&kp LG(UP)": ↑ Niri
+    "&kp LG(DOWN)": ↓ Niri
 
     "&swapper": NWin
     "&kp LS(TAB)": PWin

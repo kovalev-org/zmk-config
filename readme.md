@@ -291,10 +291,18 @@ mostly in [`config/keyball39.keymap`](config/keyball39.keymap) and
 Upstream's base layer is Colemak. I redefine the `ZMK_BASE_LAYER` macro after
 `#include "base.keymap"` and emit a second `ZMK_LAYER(Base, …)` with my QWERTY
 bindings; devicetree property merging makes my QWERTY win at the `layer_Base`
-node. Nav, Fn, Sys and Mouse keep upstream's shared bindings unchanged; Num is
-re-emitted the same way to add the TOTP keys (see
-[TOTP authenticator](#totp-authenticator)). base.keymap itself stays untouched
-and can be re-synced from upstream cleanly.
+node. Nav and Mouse keep upstream's shared bindings unchanged. Fn, Num and Sys
+are re-emitted the same way with local changes:
+
+- **Fn**: an inverted T for the niri compositor: `I` / `J` / `K` / `L` send
+  Super+↑ / ← / ↓ / → (focus workspace up / column left / workspace down /
+  column right). Upstream's pin-window, pin-app and desktop-manager chords are
+  gone.
+- **Num**: the TOTP keys (see [TOTP authenticator](#totp-authenticator)).
+- **Sys**: previous / next track on `U` / `O`, volume up / down on `I` / `K`, and
+  Mute / Play-Pause on the right thumbs, all moved over from upstream's Fn.
+
+base.keymap itself stays untouched and can be re-synced from upstream cleanly.
 
 ### Trackball + auto-mouse + scroll mode
 

@@ -48,9 +48,11 @@ kd -c draw/config.yaml parse -z config/keyball39.keymap \
 #
 #   1. Num's held marker lands on position 36 (Magic Shift) instead of 37
 #      (Smart Num).
-#   2. Sys keeps stale held markers on 35/37 from base.keymap's
+#   2. Sys keeps stale held markers on 35/36 from base.keymap's
 #      ZMK_CONDITIONAL_LAYER(sys, FN NUM, SYS), which we /delete-node/ away and
-#      replace with `&mo SYS` at position 30.
+#      replace with `&mo SYS` at position 30. Position 36 also carries a real
+#      binding (Mute), so only the marker is stripped there and the label stays;
+#      otherwise the overview would treat the key as transparent and drop it.
 #
 # The explicit layer dict also fixes the render order (Base, Combos, Num, Fn,
 # Sys, Nav, Mouse).
@@ -78,8 +80,7 @@ cat >"$tmp/patch.jq" <<'JQ'
 | .layers.Num[37]  = {type: "held"}
 | .layers.Sys[30]  = {type: "held"}
 | .layers.Sys[35]  = {type: "trans"}
-| .layers.Sys[36]  = {type: "trans"}
-| .layers.Sys[37]  = {type: "trans"}
+| .layers.Sys[36] |= (if type == "object" then del(.type) else . end)
 JQ
 
 # Fail loudly if a layer went missing (renamed layer, failed parse) rather than
