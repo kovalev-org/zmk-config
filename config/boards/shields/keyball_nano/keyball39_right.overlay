@@ -18,7 +18,7 @@
  * NAV / MOUSE macros from config/base.keymap are NOT available here.
  *
  * Current mapping (see the #define block at the top of config/base.keymap):
- *     DEF 0   NAV 1   FN 2   NUM 3   SYS 4   MOUSE 5   TOTP 6
+ *     DEF 0   NAV 1   FN 2   NUM 3   SYS 4   MOUSE 5
  *
  * The numbers used here are NAV = 1 and MOUSE = 5. If a layer is ever added,
  * removed or reordered, these do NOT break the build -- they silently point at

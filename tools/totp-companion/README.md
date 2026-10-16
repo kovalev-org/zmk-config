@@ -12,9 +12,9 @@ index, computes the current 6-digit TOTP, types it via HID, and flashes the
 slot's label on the OLED for ~3 seconds in place of the layer name. If the
 slot is empty the OLED shows `Slot empty`; if host time hasn't been synced
 since boot it shows `Time not set` and refuses to type. On the stock
-Keyball39 keymap `&totp` is bound to a dedicated `TOTP` layer (hold `LH4`,
-the key right of the Sys activator) with slots 1–12 mapped to the same
-physical positions Fn uses for F1–F12.
+Keyball39 keymap `&totp` is bound on the right half of the Num layer (hold
+Smart Num, `RH1`): slots 1–9 form a numpad on `U I O` / `J K L` / `M , .`,
+and slots 10–12 count up the outer column (`?`, `'`, `P`).
 
 ## What you need
 

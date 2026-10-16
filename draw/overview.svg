@@ -117,7 +117,6 @@ text.combo { font-weight: bold; }
 }
 
 .layer-Base .keypos-30 rect.key { fill: #c026d3; }
-.layer-Base .keypos-31 rect.key { fill: #e11d48; }
 .layer-Base .keypos-34 rect.key { fill: #0891b2; }
 .layer-Base .keypos-35 rect.key { fill: #4d7c0f; }
 .layer-Base .keypos-37 rect.key { fill: #ea580c; }
@@ -169,22 +168,26 @@ text.tl, text.tr, text.bl, text.br { font-weight: bold; }</style>
 <text x="0" y="1" class="key tap">U</text>
 <use href="#mdi:skip-backward" xlink:href="#mdi:skip-backward" x="-22" y="-22" height="10" width="10.0" class="key tl glyph mdi:skip-backward"/>
 <text x="22" y="-22" class="key tr">Bspc</text>
+<text x="-22" y="22" class="key bl">T7</text>
 </g>
 <g transform="translate(616, 28)" class="key keypos-7">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
 <text x="0" y="1" class="key tap">I</text>
 <use href="#mdi:volume-high" xlink:href="#mdi:volume-high" x="-22" y="-22" height="10" width="10.0" class="key tl glyph mdi:volume-high"/>
 <text x="22" y="-22" class="key tr">↑</text>
+<text x="-22" y="22" class="key bl">T8</text>
 </g>
 <g transform="translate(672, 35)" class="key keypos-8">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
 <text x="0" y="1" class="key tap">O</text>
 <use href="#mdi:skip-forward" xlink:href="#mdi:skip-forward" x="-22" y="-22" height="10" width="10.0" class="key tl glyph mdi:skip-forward"/>
 <text x="22" y="-22" class="key tr">Del</text>
+<text x="-22" y="22" class="key bl">T9</text>
 </g>
 <g transform="translate(728, 49)" class="key keypos-9">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
 <text x="0" y="1" class="key tap">P</text>
+<text x="-22" y="22" class="key bl">T12</text>
 </g>
 <g transform="translate(28, 105)" class="key keypos-10">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
@@ -235,6 +238,7 @@ text.tl, text.tr, text.bl, text.br { font-weight: bold; }</style>
 <text x="0" y="22" class="key hold">Ctrl</text>
 <text x="-22" y="-22" class="key tl">PDesk</text>
 <text x="22" y="-22" class="key tr">←</text>
+<text x="-22" y="22" class="key bl">T4</text>
 </g>
 <g transform="translate(616, 84)" class="key keypos-17">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
@@ -242,6 +246,7 @@ text.tl, text.tr, text.bl, text.br { font-weight: bold; }</style>
 <text x="0" y="22" class="key hold">Shift</text>
 <use href="#mdi:volume-medium" xlink:href="#mdi:volume-medium" x="-22" y="-22" height="10" width="10.0" class="key tl glyph mdi:volume-medium"/>
 <text x="22" y="-22" class="key tr">↓</text>
+<text x="-22" y="22" class="key bl">T5</text>
 </g>
 <g transform="translate(672, 91)" class="key keypos-18">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
@@ -249,12 +254,14 @@ text.tl, text.tr, text.bl, text.br { font-weight: bold; }</style>
 <text x="0" y="22" class="key hold">Alt</text>
 <text x="-22" y="-22" class="key tl">NDesk</text>
 <text x="22" y="-22" class="key tr">→</text>
+<text x="-22" y="22" class="key bl">T6</text>
 </g>
 <g transform="translate(728, 105)" class="key keypos-19">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
 <text x="0" y="1" class="key tap">&#x27;</text>
 <text x="0" y="22" class="key hold">Gui</text>
 <text x="22" y="-22" class="key tr">Enter</text>
+<text x="-22" y="22" class="key bl">T11</text>
 </g>
 <g transform="translate(28, 161)" class="key keypos-20">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
@@ -296,22 +303,26 @@ text.tl, text.tr, text.bl, text.br { font-weight: bold; }</style>
 <text x="0" y="1" class="key tap">M</text>
 <text x="-22" y="-22" class="key tl">PinW.</text>
 <text x="22" y="-22" class="key tr">Tab</text>
+<text x="-22" y="22" class="key bl">T1</text>
 </g>
 <g transform="translate(616, 140)" class="key keypos-27">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
 <text x="0" y="1" class="key tap">,</text>
 <text x="0" y="-22" class="key shifted">;</text>
 <text x="-22" y="-22" class="key tl">Alt+`</text>
+<text x="-22" y="22" class="key bl">T2</text>
 </g>
 <g transform="translate(672, 147)" class="key keypos-28">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
 <text x="0" y="1" class="key tap">.</text>
 <text x="0" y="-22" class="key shifted">:</text>
+<text x="-22" y="22" class="key bl">T3</text>
 </g>
 <g transform="translate(728, 161)" class="key keypos-29">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
 <text x="0" y="1" class="key tap">?</text>
 <text x="0" y="-22" class="key shifted">!</text>
+<text x="-22" y="22" class="key bl">T10</text>
 </g>
 <g transform="translate(28, 217)" class="key keypos-30">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
@@ -319,7 +330,6 @@ text.tl, text.tr, text.bl, text.br { font-weight: bold; }</style>
 </g>
 <g transform="translate(84, 203)" class="key keypos-31">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
-<text x="0" y="1" class="key tap">TOTP</text>
 </g>
 <g transform="translate(140, 196)" class="key keypos-32">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>

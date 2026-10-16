@@ -57,6 +57,19 @@ parse_config:
     "&mkp MB4": Back Click
     "&mkp MB5": Forward Click
 
+    "&totp 1": OTP 1
+    "&totp 2": OTP 2
+    "&totp 3": OTP 3
+    "&totp 4": OTP 4
+    "&totp 5": OTP 5
+    "&totp 6": OTP 6
+    "&totp 7": OTP 7
+    "&totp 8": OTP 8
+    "&totp 9": OTP 9
+    "&totp 10": OTP 10
+    "&totp 11": OTP 11
+    "&totp 12": OTP 12
+
   trans_legend: { "t": "", "type": "trans" }
 
   zmk_combos:

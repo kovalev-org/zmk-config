@@ -54,8 +54,8 @@ Specific to this fork:
   OLED for ~3 s in place of the layer name (or `Time not set` / `Slot empty`
   if the press fails). Slots are provisioned over BLE from a small Rust CLI
   in [`tools/totp-companion/`](tools/totp-companion/); keys are write-only
-  (the keyboard never reveals them back). A dedicated **TOTP layer** maps
-  slots 1–12 onto the same physical key positions Fn uses for F1–F12. See
+  (the keyboard never reveals them back). Slots 1–12 sit on the right half of
+  the **Num layer**, laid out like a numpad. See
   [TOTP authenticator](#totp-authenticator) below and
   [`tools/totp-companion/README.md`](tools/totp-companion/README.md) for the
   wire protocol, threat model, and CLI usage.
@@ -291,9 +291,10 @@ mostly in [`config/keyball39.keymap`](config/keyball39.keymap) and
 Upstream's base layer is Colemak. I redefine the `ZMK_BASE_LAYER` macro after
 `#include "base.keymap"` and emit a second `ZMK_LAYER(Base, …)` with my QWERTY
 bindings; devicetree property merging makes my QWERTY win at the `layer_Base`
-node, but every *other* layer (Nav, Fn, Num, Sys, Mouse) keeps upstream's
-shared bindings unchanged. This means base.keymap remains untouched and can be
-re-synced from upstream cleanly.
+node. Nav, Fn, Sys and Mouse keep upstream's shared bindings unchanged; Num is
+re-emitted the same way to add the TOTP keys (see
+[TOTP authenticator](#totp-authenticator)). base.keymap itself stays untouched
+and can be re-synced from upstream cleanly.
 
 ### Trackball + auto-mouse + scroll mode
 
@@ -363,7 +364,7 @@ board would be combos or homerow:
 | LH1         | `&lt_spc NAV 0`     | hold = Nav, tap = Space with shifted morph  |
 | LH2         | `&codeblock_paste`  | wrap clipboard in a ``` fence, **Base only** |
 | LH3         | `&none`             | unassigned                                  |
-| LH4         | `&mo TOTP`          | hold = TOTP layer                           |
+| LH4         | `&none`             | unassigned                                  |
 | LH5 (leftmost left thumb)  | `&mo SYS`           | hold = Sys (Bluetooth / bootloader / reset) |
 | RH0         | `&magic_shift …`    | upstream's Magic Repeat/Shift/Capsword      |
 | RH1         | `&smart_num NUM 0`  | hold = Num, tap = Smart-Num (sticky digit)  |
@@ -446,19 +447,19 @@ reflash you must run *any* `keyball39-totp` command (even a bare `list`)
 before TOTP works — the `&totp` behavior refuses to type until time has been
 synced at least once.
 
-**Keymap surface.** A dedicated **TOTP layer** lives next to Sys on the left
-thumb cluster. Hold `LH4` (the key immediately right of `&mo SYS`) to
-activate it; the layer maps `&totp 1..12` onto the same physical positions
-that Fn uses for F1–F12, so muscle-memory carries over:
+**Keymap surface.** The TOTP keys live on the right half of the **Num
+layer**. Hold Smart Num (`RH1`) and press a key. Slots 1–9 are laid out like
+a numpad, mirroring the digits on the left half, and 10–12 count up the outer
+column the same way:
 
 ```
- T12  T7   T8   T9   _
- T11  T4   T5   T6   _
- T10  T1   T2   T3   _
+ U  I  O  P        T7  T8  T9  T12
+ J  K  L  '   →    T4  T5  T6  T11
+ M  ,  .  ?        T1  T2  T3  T10
 ```
 
-(Slots 0 and 13–15 are reachable too — they exist in storage — they just
-aren't bound to a key by default. Edit `config/keyball39.keymap` to add more
+(Slot 0 and slots 13–29 exist in storage too; they just aren't bound to a
+key. Edit the Num override at the end of `config/keyball39.keymap` to add
 bindings if you want them.)
 
 **OLED feedback.** When `&totp <slot>` fires the right half's OLED replaces

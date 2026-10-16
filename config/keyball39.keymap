@@ -105,11 +105,10 @@
 // this file). The C driver in behavior_totp.c is still gated to the right
 // shield via CMakeLists; on a left build the device just isn't instantiated.
 //
-// Current bindings: Sys layer Y / U / I are `&totp 0 / 5 / 15` for testing.
-// Activate Sys (hold LH5 = leftmost left thumb) then press Y, U, or I to
-// type the TOTP for that slot. The host pushes time automatically via the
-// CLI; if you've power-cycled and haven't run `keyball39-totp list` since,
-// &totp will log "host time not yet synced" and refuse to type.
+// Bindings live on the right half of the Num layer (see the Num override at
+// the end of this file). The host pushes time automatically via the CLI; if
+// you've power-cycled and haven't run `keyball39-totp list` since, &totp will
+// log "host time not yet synced" and refuse to type.
 / {
     behaviors {
         totp: behavior_totp {
@@ -166,18 +165,13 @@ ZMK_MACRO(codeblock_paste,
                 &kp LS(ENTER) &kp LS(ENTER)>;
 )
 
-// TOTP layer index — comes after base.keymap's DEF/NAV/FN/NUM/SYS/MOUSE (0..5)
-// in declaration order, so this is 6. Must match the order ZMK_LAYER(TOTP, ...)
-// is emitted below.
-#define TOTP 6
-
 // Redefine ZMK_BASE_LAYER so the Base layer below gets `&mo SYS` at position
-// 30 (LH5), `&mo TOTP` at position 31 (LH4 — the key immediately right of the
-// Sys activator), `&codeblock_paste` at position 33 (LH2 — the key immediately
-// left of the Nav thumb), plus `&kp PSCRN` at position 38. Non-Base layers
-// (Nav/Fn/Num/Sys/Mouse/TOTP) keep the &none from the earlier definition.
-// DT property merging means this second `layer_Base { bindings = <...>; }`
-// overrides the Colemak Base from base.keymap.
+// 30 (LH5), `&codeblock_paste` at position 33 (LH2 — the key immediately left
+// of the Nav thumb), plus `&kp PSCRN` at position 38. Positions 31 and 32 (LH4,
+// LH3) are unassigned. Non-Base layers (Nav/Fn/Num/Sys/Mouse) keep the &none
+// from the earlier definition. DT property merging means this second
+// `layer_Base { bindings = <...>; }` overrides the Colemak Base from
+// base.keymap.
 #undef ZMK_BASE_LAYER
 #define ZMK_BASE_LAYER(name, LT, RT, LM, RM, LB, RB, LH, RH)                   \
     ZMK_LAYER(                                                                 \
@@ -185,7 +179,7 @@ ZMK_MACRO(codeblock_paste,
                  LT RT                                                         \
                  LM RM                                                         \
                  LB RB                                                         \
-          &mo SYS &mo TOTP &none &codeblock_paste LH RH &kp PSCRN             \
+          &mo SYS &none &none &codeblock_paste LH RH &kp PSCRN                 \
     )
 
 // moving back to QWERTY
@@ -204,26 +198,22 @@ ZMK_BASE_LAYER(Base,
 // return single quote that was erased by letter P
 // ZMK_COMBO(sqt,  &kp SQT,     RT3 RT4,         DEF    , COMBO_TERM_FAST, COMBO_IDLE_FAST)
 
-// TOTP layer: mirrors the Fn layer's F-key positions on the left half so the
-// muscle memory is "same finger position as F<N>, but on TOTP layer". Activated
-// by `&mo TOTP` at position 31 (LH4 — right of the Sys activator).
+// Num layer with TOTP slots on the right half. base.keymap leaves the right
+// half of Num transparent; re-emit the layer here so the `&totp` bindings stay
+// Keyball39-only. DT property merging replaces `bindings` wholesale, so the
+// left half is copied verbatim from base.keymap — re-sync it if upstream ever
+// changes Num.
 //
-//   Position →    Fn layer    TOTP layer
-//   LT4           F12         &totp 12
-//   LT3           F7          &totp 7
-//   LT2           F8          &totp 8
-//   LT1           F9          &totp 9
-//   LM4           F11         &totp 11
-//   LM3           F4          &totp 4
-//   LM2           F5          &totp 5
-//   LM1           F6          &totp 6
-//   LB4           F10         &totp 10
-//   LB3           F1          &totp 1
-//   LB2           F2          &totp 2
-//   LB1           F3          &totp 3
+// Slots 1–9 are laid out like a numpad, mirroring the digits on the left half;
+// 10–12 count up the outer column the same way:
 //
-// Slot 0 isn't reachable from this layer (Fn has no F0). Provision into 1-12
-// via the CLI: `keyball39-totp write 1 <label> <base32>`.
+//   U  I  O  P        7  8  9  12
+//   J  K  L  '   →    4  5  6  11
+//   M  ,  .  ?        1  2  3  10
+//
+// Slot 0 has no key. Provision with the CLI: `keyball39-totp write 1 <label>
+// <base32>`. Restore the &none padding first so the Base-only thumb bindings
+// above don't leak onto Num.
 #undef ZMK_BASE_LAYER
 #define ZMK_BASE_LAYER(name, LT, RT, LM, RM, LB, RB, LH, RH)                   \
     ZMK_LAYER(                                                                 \
@@ -234,26 +224,13 @@ ZMK_BASE_LAYER(Base,
           &none &none &none &none LH RH &none                                  \
     )
 
-// `#undef TOTP` before the layer definition so `ZMK_BASE_LAYER(TOTP, ...)`
-// does NOT preprocessor-substitute TOTP→6. Without this, ZMK_LAYER's
-// internal `##` paste produces `layer_6` with `display-name = "6"`. After
-// the undef, the layer-name token stays literal — yielding `layer_TOTP`
-// with the desired auto-generated `display-name = "TOTP"` (matches the
-// OLED, no DT override needed, no yaml-side label override needed for the
-// keymap-drawer SVG either). This dance is necessary because we want the
-// activator macro `&mo TOTP` to stay readable in the Base layer above (so
-// TOTP must be defined as 6 there), while the layer-name token here needs
-// to remain the literal string `TOTP`. The macro has done its job by this
-// point and is no longer referenced.
-#undef TOTP
-
-ZMK_BASE_LAYER(TOTP,
+ZMK_BASE_LAYER(Num,
 //╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮ ╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮
-    &totp 12      &totp 7       &totp 8       &totp 9       ___         ,   ___           ___           ___           ___           ___         ,
+    ___           &kp N7        &kp N8        &kp N9        ___         ,   ___           &totp 7       &totp 8       &totp 9       &totp 12    ,
 //├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤ ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
-    &totp 11      &totp 4       &totp 5       &totp 6       ___         ,   ___           ___           ___           ___           ___         ,
+    &hml LGUI N0  &hml LALT N4  &hml LSHFT N5 &hml LCTRL N6 ___         ,   ___           &totp 4       &totp 5       &totp 6       &totp 11    ,
 //├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤ ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
-    &totp 10      &totp 1       &totp 2       &totp 3       ___         ,   ___           ___           ___           ___           ___         ,
+    ___           &kp N1        &kp N2        &kp N3        ___         ,   ___           &totp 1       &totp 2       &totp 3       &totp 10    ,
 //╰─────────────┼─────────────┴─────────────┼─────────────┼─────────────┤ ├─────────────┼─────────────┼─────────────┴───────────────────────────╯
                                               ___           ___         ,   ___           ___
 //                                          ╰─────────────┴─────────────╯ ╰─────────────┴─────────────╯
