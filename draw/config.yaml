@@ -10,7 +10,6 @@ parse_config:
     "&sys_reset": Reset
     "&bootloader": Boot
     "&caps_word": Caps Word
-    "&kp LA(F4)": Close
 
     "&bt BT_SEL 0": BT 1
     "&bt BT_SEL 1": BT 2
@@ -26,8 +25,6 @@ parse_config:
     "&kp LG(UP)": ↑ Niri
     "&kp LG(DOWN)": ↓ Niri
 
-    "&swapper": NWin
-    "&kp LS(TAB)": PWin
     "&dot_spc": Sentence
     "&num_dance": { "t": "Smart"}
     "&magic_shift": { "t": Magic, "h": "Shift" }

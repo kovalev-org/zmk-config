@@ -198,8 +198,8 @@ ZMK_BASE_LAYER(Base,
 // return single quote that was erased by letter P
 // ZMK_COMBO(sqt,  &kp SQT,     RT3 RT4,         DEF    , COMBO_TERM_FAST, COMBO_IDLE_FAST)
 
-// Fn, Num and Sys are re-emitted below with Keyball39-specific changes, so
-// base.keymap stays upstream's. DT property merging replaces each layer's
+// Nav, Fn, Num and Sys are re-emitted below with Keyball39-specific changes,
+// so base.keymap stays upstream's. DT property merging replaces each layer's
 // `bindings` wholesale, which means everything not called out in a layer's
 // comment is a verbatim copy of base.keymap — re-sync it if upstream ever
 // changes these layers. Restore the &none padding first so the Base-only thumb
@@ -213,6 +213,20 @@ ZMK_BASE_LAYER(Base,
                  LB RB                                                         \
           &none &none &none &none LH RH &none                                  \
     )
+
+// Nav: upstream's left top row (Alt+F4, Shift+Tab, the Alt+Tab swapper) is
+// dropped; those keys fall through to Base.
+ZMK_BASE_LAYER(Nav,
+//╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮ ╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮
+    ___           ___           ___           ___           ___         ,   &kp PG_UP     NAV_BSPC      NAV_UP        NAV_DEL       ___         ,
+//├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤ ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
+    &sk LGUI      &sk LALT      &sk LSHFT     &sk LCTRL     ___         ,   &kp PG_DN     NAV_LEFT      NAV_DOWN      NAV_RIGHT     &kp RET     ,
+//├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤ ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
+    ___           ___           ___           ___           ___         ,   &kp INS       &kp TAB       ___           ___           ___         ,
+//╰─────────────┼─────────────┴─────────────┼─────────────┼─────────────┤ ├─────────────┼─────────────┼─────────────┴───────────────────────────╯
+                                              ___           ___         ,   ___           CANCEL
+//                                          ╰─────────────┴─────────────╯ ╰─────────────┴─────────────╯
+)
 
 // Fn: the right hand drives niri as an inverted T, matching Nav's arrows.
 // Super+arrows are bound in the niri config: ←/→ focus the column left/right,

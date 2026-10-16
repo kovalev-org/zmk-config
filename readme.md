@@ -291,9 +291,11 @@ mostly in [`config/keyball39.keymap`](config/keyball39.keymap) and
 Upstream's base layer is Colemak. I redefine the `ZMK_BASE_LAYER` macro after
 `#include "base.keymap"` and emit a second `ZMK_LAYER(Base, …)` with my QWERTY
 bindings; devicetree property merging makes my QWERTY win at the `layer_Base`
-node. Nav and Mouse keep upstream's shared bindings unchanged. Fn, Num and Sys
+node. Mouse keeps upstream's shared bindings unchanged. Nav, Fn, Num and Sys
 are re-emitted the same way with local changes:
 
+- **Nav**: upstream's left top row (Alt+F4, Shift+Tab and the Alt+Tab swapper)
+  is gone.
 - **Fn**: an inverted T for the niri compositor: `I` / `J` / `K` / `L` send
   Super+↑ / ← / ↓ / → (focus workspace up / column left / workspace down /
   column right). Upstream's pin-window, pin-app and desktop-manager chords are

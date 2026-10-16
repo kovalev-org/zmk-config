@@ -127,7 +127,6 @@ text.tl, text.tr, text.bl, text.br { font-weight: bold; }</style>
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
 <text x="0" y="1" class="key tap">Q</text>
 <text x="-22" y="-22" class="key tl">F12</text>
-<text x="22" y="-22" class="key tr">Close</text>
 <text x="22" y="22" class="key br">BT 1</text>
 </g>
 <g transform="translate(84, 35)" class="key keypos-1">
@@ -141,7 +140,6 @@ text.tl, text.tr, text.bl, text.br { font-weight: bold; }</style>
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
 <text x="0" y="1" class="key tap">E</text>
 <text x="-22" y="-22" class="key tl">F8</text>
-<text x="22" y="-22" class="key tr">PWin</text>
 <text x="-22" y="22" class="key bl">8</text>
 <text x="22" y="22" class="key br">BT 3</text>
 </g>
@@ -149,7 +147,6 @@ text.tl, text.tr, text.bl, text.br { font-weight: bold; }</style>
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
 <text x="0" y="1" class="key tap">R</text>
 <text x="-22" y="-22" class="key tl">F9</text>
-<text x="22" y="-22" class="key tr">NWin</text>
 <text x="-22" y="22" class="key bl">9</text>
 <text x="22" y="22" class="key br">BT 4</text>
 </g>
