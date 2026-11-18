@@ -229,15 +229,15 @@ ZMK_BASE_LAYER(Nav,
 )
 
 // Fn: the right hand drives niri as an inverted T, matching Nav's arrows.
-// Super+arrows are bound in the niri config: ←/→ focus the column left/right,
-// ↑/↓ focus the workspace above/below. J/K/L keep upstream's homerow-mod holds
+// Super+I/J/K/L are bound in the niri config: J/L focus the column left/right,
+// I/K the workspace above/below. J/K/L keep upstream's homerow-mod holds
 // (Ctrl/Shift/Alt) so Fn still chords with modifiers. Upstream's media keys,
 // including Mute and Play/Pause on the right thumbs, moved to Sys, and its
 // pin-window / pin-app / desktop-manager chords are gone.
-#define NIRI_L &hmr LCTRL LG(LEFT)
-#define NIRI_R &hmr LALT LG(RIGHT)
-#define NIRI_U &kp LG(UP)
-#define NIRI_D &hmr RSHFT LG(DOWN)
+#define NIRI_L &hmr LCTRL LG(J)
+#define NIRI_R &hmr LALT LG(L)
+#define NIRI_U &kp LG(I)
+#define NIRI_D &hmr RSHFT LG(K)
 
 ZMK_BASE_LAYER(Fn,
 //╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮ ╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮

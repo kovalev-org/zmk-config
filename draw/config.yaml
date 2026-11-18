@@ -20,10 +20,10 @@ parse_config:
     "&kp LC(X)": Cut
     "&kp LS(INS)": Paste
 
-    "&kp LG(LEFT)": ← Niri
-    "&kp LG(RIGHT)": → Niri
-    "&kp LG(UP)": ↑ Niri
-    "&kp LG(DOWN)": ↓ Niri
+    "&kp LG(J)": ← Niri
+    "&kp LG(L)": → Niri
+    "&kp LG(I)": ↑ Niri
+    "&kp LG(K)": ↓ Niri
 
     "&dot_spc": Sentence
     "&num_dance": { "t": "Smart"}
