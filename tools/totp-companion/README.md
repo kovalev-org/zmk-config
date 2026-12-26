@@ -23,7 +23,7 @@ and slots 10–12 count up the outer column (`?`, `'`, `P`).
   the tool does not initiate pairing.
 - A working BLE adapter that bluest supports (Windows 10+, macOS, Linux with
   BlueZ).
-- Rust 1.74+ (only to build; the release binary is standalone).
+- Rust 1.88+ (only to build; the release binary is standalone).
 
 ## Build
 

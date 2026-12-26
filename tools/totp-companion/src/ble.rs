@@ -37,7 +37,7 @@ impl Keyboard {
     pub async fn connect(name: &str) -> Result<Self> {
         let adapter = Adapter::default()
             .await
-            .ok_or_else(|| anyhow!("no BLE adapter found"))?;
+            .context("no BLE adapter found")?;
         timeout(ADAPTER_READY_TIMEOUT, adapter.wait_available())
             .await
             .context("adapter not available within timeout")?

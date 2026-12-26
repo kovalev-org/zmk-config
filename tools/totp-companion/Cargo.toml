@@ -11,7 +11,7 @@ path = "src/main.rs"
 [dependencies]
 anyhow = "1"
 base32 = "0.5"
-bluest = "0.6"
+bluest = "0.7"
 clap = { version = "4", features = ["derive"] }
 dialoguer = { version = "0.11", default-features = false }
 futures-util = "0.3"
