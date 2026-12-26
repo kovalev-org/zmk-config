@@ -494,6 +494,15 @@ provisioning link requires an encrypted (bonded) connection, so only hosts
 you've paired with can write secrets. The keys are write-only from the BLE
 side: even a bonded host can't read them back out.
 
+## Security
+
+Both wireless links (between the halves, and from the right half to the
+computer) are encrypted, so recorded traffic can't be read. There are known
+unpatched weaknesses, though: a nearby device posing as the computer can receive
+key presses, one posing as the left half can send them, and anyone holding the
+keyboard can read its stored secrets. [`docs/security.md`](docs/security.md)
+describes the risks, when each one applies and how to avoid it.
+
 ## Local build environment
 
 I build this on Linux in a **rootless podman container**, with nothing
