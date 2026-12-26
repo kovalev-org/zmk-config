@@ -488,11 +488,12 @@ Kconfigs and **`CONFIG_LV_Z_MEM_POOL_SIZE=4096`** — see
 `keyball39_right.conf`.
 
 **Threat model in one paragraph.** The TOTP secrets live in unencrypted
-flash. Anyone with physical access to the keyboard and a SWD probe can dump
-them — same hardware-trust model as a YubiKey OATH without a PIN. The BLE
+flash. Anyone holding the keyboard can read them with just a USB cable: the
+bootloader accepts unsigned firmware and the secrets survive a reflash. The BLE
 provisioning link requires an encrypted (bonded) connection, so only hosts
 you've paired with can write secrets. The keys are write-only from the BLE
-side: even a bonded host can't read them back out.
+side: even a bonded host can't read them back out. See
+[`docs/security.md`](docs/security.md) for the rest.
 
 ## Security
 

@@ -199,15 +199,18 @@ Both characteristics require an encrypted link. Pair through the OS first.
 
 ## Security caveats
 
-- The flash partition where keys live is **not encrypted**. Anyone with
-  physical access to the keyboard and a JTAG/SWD probe can dump the secrets.
-  Same threat model as YubiKey OATH without a PIN.
-- Anyone who pairs to your keyboard can write to it. Don't pair to hosts you
-  don't trust.
+- The flash partition where keys live is **not encrypted**. Anyone holding the
+  keyboard can read the secrets with just a USB cable: the bootloader accepts
+  unsigned firmware and the secrets survive a reflash. If the keyboard is lost,
+  replace every secret stored on it.
+- Anyone who pairs to your keyboard can write to it, and so can any program on a
+  paired host. Don't pair to hosts you don't trust.
 - The tool intentionally cannot read keys back (which is why `swap` is done on
   the keyboard, not by reading a key and writing it elsewhere). Back up your
   secrets in a password manager when you first scan the QR code — there's no
   recovery path from the keyboard.
+
+[`docs/security.md`](../../docs/security.md) covers the keyboard as a whole.
 
 ## Project layout
 
